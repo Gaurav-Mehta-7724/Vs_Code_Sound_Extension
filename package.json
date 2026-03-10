@@ -1,0 +1,56 @@
+{
+  "name": "code-execution-sound-alert",
+  "displayName": "Code Execution Sound Alert",
+  "description": "Plays different sounds when a user runs code in the VS Code terminal depending on the result.",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.86.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "Code Sound Alert",
+      "properties": {
+        "codeSound.enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable sound alerts for code execution in terminal."
+        },
+        "codeSound.successSound": {
+          "type": "string",
+          "default": "sounds/success.mp3",
+          "description": "Path to the success sound file (relative to extension root or absolute)."
+        },
+        "codeSound.errorSound": {
+          "type": "string",
+          "default": "sounds/error.mp3",
+          "description": "Path to the runtime error sound file."
+        },
+        "codeSound.compileSound": {
+          "type": "string",
+          "default": "sounds/compile.mp3",
+          "description": "Path to the compile error sound file."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "dependencies": {
+    "sound-play": "^1.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "18.x",
+    "@types/vscode": "^1.86.0",
+    "typescript": "^5.3.3"
+  }
+}
